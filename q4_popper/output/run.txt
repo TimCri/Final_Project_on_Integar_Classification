@@ -1,0 +1,71 @@
+== Learning from the training integers ==
+
+--- prime ---
+20:33:50 Generating programs of size: 2
+20:33:50 Generating programs of size: 3
+********** SOLUTION **********
+Precision:1.00 Recall:1.00 TP:3 FN:0 TN:17 FP:0 Size:3
+prime(V0):- one(V1),total_primes(V0,V1).
+******************************
+
+--- prime_power ---
+20:33:50 Generating programs of size: 2
+20:33:50 Generating programs of size: 3
+********** SOLUTION **********
+Precision:1.00 Recall:1.00 TP:8 FN:0 TN:12 FP:0 Size:3
+prime_power(V0):- one(V1),distinct_primes(V0,V1).
+******************************
+
+--- semiprime ---
+20:33:50 Generating programs of size: 2
+20:33:50 Generating programs of size: 3
+********** SOLUTION **********
+Precision:1.00 Recall:1.00 TP:4 FN:0 TN:16 FP:0 Size:3
+semiprime(V0):- two(V1),total_primes(V0,V1).
+******************************
+
+--- sphenic ---
+20:33:50 Generating programs of size: 2
+20:33:50 Generating programs of size: 3
+20:33:50 Generating programs of size: 4
+********** SOLUTION **********
+Precision:1.00 Recall:1.00 TP:5 FN:0 TN:15 FP:0 Size:4
+sphenic(V0):- three(V1),distinct_primes(V0,V1),total_primes(V0,V1).
+******************************
+
+--- square_free ---
+20:33:51 Generating programs of size: 2
+20:33:51 Generating programs of size: 3
+********** SOLUTION **********
+Precision:1.00 Recall:1.00 TP:11 FN:0 TN:9 FP:0 Size:3
+square_free(V0):- distinct_primes(V0,V1),total_primes(V0,V1).
+******************************
+
+== Rules discovered ==
+prime(A) :- one(B), total_primes(A,B).
+prime_power(A) :- one(B), distinct_primes(A,B).
+semiprime(A) :- two(B), total_primes(A,B).
+sphenic(A) :- three(B), distinct_primes(A,B), total_primes(A,B).
+square_free(A) :- distinct_primes(A,B), total_primes(A,B).
+
+== Test on 479 unseen integers ==
+class           TP   TN   FP   FN  accuracy
+prime           92  387    0    0    100.0%
+prime_power    106  373    0    0    100.0%
+semiprime      149  330    0    0    100.0%
+sphenic         56  423    0    0    100.0%
+square_free    294  185    0    0    100.0%
+
+Some of the unseen integers:
+  3    prime, prime_power, square_free
+  4    prime_power, semiprime
+  18   none of the five classes
+  64   prime_power
+  97   prime, prime_power, square_free
+  100  none of the five classes
+  110  sphenic, square_free
+  143  semiprime, square_free
+  169  prime_power, semiprime
+  330  square_free
+  420  none of the five classes
+  499  prime, prime_power, square_free

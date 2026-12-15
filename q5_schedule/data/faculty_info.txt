@@ -1,0 +1,46 @@
+# ============================================================================
+# FACULTY / PROFESSOR INFORMATION INPUT FILE
+#
+# Format (pipe-delimited, one faculty member per line):
+#   Instructor|Department|WeeklyOfficeHours|OfficeRoom|PreferredDays|Courses
+#
+#   WeeklyOfficeHours : required office hours per week (whole hours). Dr.
+#                       Tankeh's 11 is the total of the handout's table. For CTEC
+#                       faculty this is an assumption: about 2 hours per
+#                       section, minimum 3. So are their office rooms.
+#   PreferredDays     : any of M T W R F (R = Thursday). Used only when the
+#                       teaching days cannot hold all the required hours.
+#   Courses           : comma-separated course codes. The program checks them
+#                       against the class-schedule file.
+#
+# Lines starting with '#' and blank lines are ignored.
+# ============================================================================
+
+Dr. Appolo Tankeh|Computer Science|11|CS 108|MTWR|COSC 631,COSC 369,COSC 330
+Adedoyin, Anthony|Computer Technology|6|CS201|MTWRF|CTEC350.170,CTEC350.180,CTEC435.170
+Agboli, P.|Computer Technology|4|CS202|MTWRF|CTEC120.171,CTEC300.170
+Baptiste, R.|Computer Technology|6|CS203|MTWRF|CTEC214.180,CTEC302.170,CTEC302.180
+Bemley|Computer Technology|3|CS204|MTWRF|CTEC128.170
+Bemley, J|Computer Technology|3|CS205|MTWRF|CTEC298.180
+Bemley, Jesse|Computer Technology|3|CS206|MTWRF|CTEC671.555
+Agada, Ruth|Computer Technology|6|CS207|MTWRF|CTEC711.555,CTEC402.180,CTEC435.180
+Bright, Marvin|Computer Technology|4|CS208|MTWRF|CTEC720.555,CTEC721.555
+Carter, Adrian D.|Computer Technology|6|CS209|MTWRF|CTEC424.555,CTEC445.170,CTEC450.170
+Chery, Pierrot|Computer Technology|6|CS210|MTWRF|CTEC305.170,CTEC305.180,CTEC405.170
+Deal, Shawn|Computer Technology|3|CS211|MTWRF|CTEC226.180
+Dixon, Carl|Computer Technology|4|CS212|MTWRF|CTEC294.170,CTEC294.180
+Dr. Stone, D. B.|Computer Technology|4|CS213|MTWRF|CTEC120.170,CTEC324.555
+Harris, Eugene T.|Computer Technology|4|CS214|MTWRF|CTEC111.172,CTEC114.172
+Francis, Wilbert R.|Computer Technology|3|CS215|MTWRF|CTEC475.180
+Cooper, Henri E.|Computer Technology|3|CS216|MTWRF|CTEC111.173
+Bengesi, Staphord|Computer Technology|6|CS217|MTWRF|CTEC111.171,CTEC402.170,CTEC445.180
+Lamar, Courtney|Computer Technology|3|CS218|MTWRF|CTEC393.555
+Miller, Stephanie R.|Computer Technology|3|CS219|MTWRF|CTEC426.170
+Njeh, Felix|Computer Technology|3|CS220|MTWRF|CTEC651.555
+Okonofua, Henry|Computer Technology|4|CS221|MTWRF|CTEC410.170,CTEC410.180
+Roberts, Curtis|Computer Technology|6|CS222|MTWRF|CTEC222.170,CTEC335.170,CTEC335.180
+Tolbert, Brett|Computer Technology|4|CS223|MTWRF|CTEC345.170,CTEC345.180
+Dali, Loubna|Computer Technology|4|CS224|MTWRF|CTEC450.180,CTEC111.170
+Vega, J.|Computer Technology|6|CS225|MTWRF|CTEC220.170,CTEC220.180,CTEC230.180
+Lee, Victoria|Computer Technology|3|CS226|MTWRF|CTEC114.170
+Wilson, Marcella J.|Computer Technology|8|CS227|MTWRF|CTEC128.180,CTEC230.170,CTEC293.170,CTEC415.180

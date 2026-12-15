@@ -1,0 +1,70 @@
+// Question 2: classify integers by prime factorisation, in Souffle Datalog.
+//
+//   souffle -F q2_datalog/facts -D q2_datalog/output q2_datalog/classify.dl
+
+// ---- Stored facts (the extensional database) ------------------------------
+// factor(n, p, e): the prime p divides n exactly e times.
+// Read from facts/factor.facts.
+.decl factor(n: number, p: number, e: number)
+.input factor
+
+// ---- Derived relations (the intensional database) -------------------------
+// Nothing below is stored. Souffle derives it from factor.
+
+.decl integer(n: number)
+integer(n) :- factor(n, _, _).
+
+// How many different primes divide n. For 12 = 2^2 x 3 this is 2.
+.decl distinct_primes(n: number, c: number)
+distinct_primes(n, c) :- integer(n), c = count : { factor(n, _, _) }.
+
+// How many primes divide n, counting repeats. For 12 this is 3.
+.decl total_primes(n: number, t: number)
+total_primes(n, t) :- integer(n), t = sum e : { factor(n, _, e) }.
+
+// Some prime is repeated, so n is divisible by a square.
+.decl has_square(n: number)
+has_square(n) :- factor(n, _, e), e > 1.
+
+// ---- Classification rules -------------------------------------------------
+.decl prime(n: number)
+prime(n) :- total_primes(n, 1).
+
+// p^k with k >= 1, so every prime is also a prime power.
+.decl prime_power(n: number)
+prime_power(n) :- distinct_primes(n, 1).
+
+.decl semiprime(n: number)
+semiprime(n) :- total_primes(n, 2).
+
+.decl sphenic(n: number)
+sphenic(n) :- distinct_primes(n, 3), total_primes(n, 3).
+
+// Stratified negation: has_square is fully computed before it is negated.
+.decl square_free(n: number)
+square_free(n) :- integer(n), !has_square(n).
+
+// ---- Queries --------------------------------------------------------------
+// Datalog has no prompt: each .output is a query for all members of a class.
+.output prime(IO=stdout)
+.output prime_power(IO=stdout)
+.output semiprime(IO=stdout)
+.output sphenic(IO=stdout)
+.output square_free(IO=stdout)
+
+.decl class(n: number, class: symbol)
+class(n, "prime")       :- prime(n).
+class(n, "prime_power") :- prime_power(n).
+class(n, "semiprime")   :- semiprime(n).
+class(n, "sphenic")     :- sphenic(n).
+class(n, "square_free") :- square_free(n).
+.output class(IO=file, filename="results.csv", delimiter=",", headers=true)
+
+// Integers in more than one class, and integers in none.
+.decl multi_class(n: number, classes: number)
+multi_class(n, c) :- integer(n), c = count : { class(n, _) }, c > 1.
+.output multi_class(IO=stdout)
+
+.decl unclassified(n: number)
+unclassified(n) :- integer(n), !class(n, _).
+.output unclassified(IO=stdout)

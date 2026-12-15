@@ -1,0 +1,21 @@
+n,factorisation,prime,prime_power,semiprime,sphenic,square_free
+2,1 x 2,yes,yes,no,no,yes
+7,1 x 7,yes,yes,no,no,yes
+8,1 x 2^3,no,yes,no,no,no
+12,1 x 2^2 x 3,no,no,no,no,no
+13,1 x 13,yes,yes,no,no,yes
+15,1 x 3 x 5,no,no,yes,no,yes
+16,1 x 2^4,no,yes,no,no,no
+27,1 x 3^3,no,yes,no,no,no
+30,1 x 2 x 3 x 5,no,no,no,yes,yes
+36,1 x 2^2 x 3^2,no,no,no,no,no
+42,1 x 2 x 3 x 7,no,no,no,yes,yes
+49,1 x 7^2,no,yes,yes,no,no
+60,1 x 2^2 x 3 x 5,no,no,no,no,no
+66,1 x 2 x 3 x 11,no,no,no,yes,yes
+70,1 x 2 x 5 x 7,no,no,no,yes,yes
+77,1 x 7 x 11,no,no,yes,no,yes
+90,1 x 2 x 3^2 x 5,no,no,no,no,no
+105,1 x 3 x 5 x 7,no,no,no,yes,yes
+121,1 x 11^2,no,yes,yes,no,no
+210,1 x 2 x 3 x 5 x 7,no,no,no,no,yes

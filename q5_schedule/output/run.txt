@@ -1,0 +1,143 @@
+rm -rf build bin lib
+mkdir -p build
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Iinclude -O2 -MMD -c src/main.c -o build/main.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Iinclude -O2 -MMD -c src/course.c -o build/course.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Iinclude -O2 -MMD -c src/faculty.c -o build/faculty.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Iinclude -O2 -MMD -c src/parser.c -o build/parser.o
+cc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Iinclude -O2 -MMD -c src/scheduler.c -o build/scheduler.o
+mkdir -p lib
+rm -f lib/libschedule.a
+ar rcs lib/libschedule.a build/course.o build/faculty.o build/parser.o build/scheduler.o
+mkdir -p bin
+cc -o bin/scheduler build/main.o -Llib -lschedule
+./bin/scheduler data/class_schedule.txt data/faculty_info.txt
+Warning: Wilson, Marcella J. has overlapping classes CTEC230.170 and CTEC415.180
+Loaded 57 courses and 28 faculty members.
+Wrote output/schedule_report.txt, output/office_hours.csv and output/class_schedule.csv.
+../.venv/bin/python scripts/csv_to_excel.py output/class_schedule.csv output/office_hours.csv output/faculty_schedule.xlsx
+Wrote 'output/faculty_schedule.xlsx' (28 instructor sheet(s)).
+../.venv/bin/python scripts/extract_facts.py
+Learned 63 facts (52 from the syllabus).
+../.venv/bin/python scripts/learn_rules.py
+20:35:32 Generating programs of size: 3
+20:35:32 Generating programs of size: 4
+20:35:32 ********************
+20:35:32 New best hypothesis:
+20:35:32 tp:1 fn:2 tn:2887 fp:0 size:4
+20:35:32 office_hour(V0,V1,V2,V3):- evening(V3),class_start(V0,V1,V3),two_hours_before(V2,V3).
+20:35:32 ********************
+20:35:32 ********************
+20:35:32 New best hypothesis:
+20:35:32 tp:3 fn:0 tn:2887 fp:0 size:8
+20:35:32 office_hour(V0,V1,V2,V3):- evening(V3),class_start(V0,V1,V3),two_hours_before(V2,V3).
+20:35:32 office_hour(V0,V1,V2,V3):- class_end(V0,V1,V2),one_pm(V3),morning(V2).
+20:35:32 ********************
+********** SOLUTION **********
+Precision:1.00 Recall:1.00 TP:3 FN:0 TN:2887 FP:0 Size:8
+office_hour(V0,V1,V2,V3):- evening(V3),class_start(V0,V1,V3),two_hours_before(V2,V3).
+office_hour(V0,V1,V2,V3):- class_end(V0,V1,V2),one_pm(V3),morning(V2).
+******************************
+
+Learned rules:
+  office_hour(A,B,C,D) :- evening(D), class_start(A,B,D), two_hours_before(C,D).
+  office_hour(A,B,C,D) :- class_end(A,B,C), one_pm(D), morning(C).
+
+Prediction for the held-out course:
+  COSC 330 monday 10:45-13:00  correct
+  COSC 330 wednesday 10:45-13:00  correct
+../.venv/bin/python scripts/ask.py --demo
+Q: When are Dr. Tankeh's office hours?
+A: Dr. Appolo Tankeh's office hours:
+  Monday: 10:45 AM - 1:00 PM (COSC 330)
+  Tuesday: 10:45 AM - 1:00 PM (COSC 369)
+  Wednesday: 10:45 AM - 1:00 PM (COSC 330)
+  Wednesday: 3:00 PM - 5:00 PM (COSC 631)
+  Thursday: 10:45 AM - 1:00 PM (COSC 369)
+
+Q: Is Professor Tankeh available on Wednesday at 4 PM?
+A: Yes. Dr. Appolo Tankeh has office hours on Wednesday from 3:00 PM to 5:00 PM (COSC 631).
+
+Q: Is Dr. Tankeh free on Tuesday at 10 AM?
+A: No. Dr. Appolo Tankeh is teaching COSC 369 on Tuesday from 9:30 AM to 10:45 AM and should not be interrupted.
+
+Q: What are the office hours for COSC 631?
+A: Dr. Appolo Tankeh's office hours for COSC 631:
+  Wednesday: 3:00 PM - 5:00 PM (COSC 631)
+
+Q: What rule do the office hours follow?
+A: Rules learned from Dr. Appolo Tankeh's office hours, as office_hour(Course, Day, Start, End):
+  office_hour(A,B,C,D) :- evening(D), class_start(A,B,D), two_hours_before(C,D).
+  office_hour(A,B,C,D) :- class_end(A,B,C), one_pm(D), morning(C).
+
+Q: What does Dr. Tankeh teach?
+A: COSC 631 Database Management: Wednesday 5:00 PM - 7:30 PM, room CS 313 (Dr. Appolo Tankeh)
+COSC 369 Software Engineering I: Tuesday and Thursday 9:30 AM - 10:45 AM, room CS 108 (Dr. Appolo Tankeh)
+COSC 330 Systems Programming I: Monday and Wednesday 9:30 AM - 10:45 AM, room CS 311 (Dr. Appolo Tankeh)
+
+Q: When does COSC 330 meet?
+A: COSC 330 Systems Programming I: Monday and Wednesday 9:30 AM - 10:45 AM, room CS 311 (Dr. Appolo Tankeh)
+
+Q: Where is COSC 631?
+A: COSC 631 Database Management: Wednesday 5:00 PM - 7:30 PM, room CS 313 (Dr. Appolo Tankeh)
+
+Q: Who teaches COSC 369?
+A: COSC 369 Software Engineering I: Tuesday and Thursday 9:30 AM - 10:45 AM, room CS 108 (Dr. Appolo Tankeh)
+
+Q: Where is Dr. Tankeh's office?
+A: Dr. Appolo Tankeh's office is CS 108.
+
+Q: What is the professor's email?
+A: Dr. Appolo Tankeh's email is atankeh@bowiestate.edu.
+
+Q: What are the prerequisites for COSC 369?
+A: COSC 369 requires COSC 214 or COSC 330.
+
+Q: What is the late work policy?
+A: There will be no make-up for any missed classes, projects, assignments, and exams. 1/2 letter grade off for assignment each day late without documented excuse; papers more than one week late will not be accepted.
+
+Q: How much is the final project worth?
+A: The final project is worth 30% of the final grade.
+
+Q: What grade is 85?
+A: A score of 85% is a grade of B.
+
+Q: When is the final exam?
+A: Final Exam: Monday, December 21, 2026 (week 17, tentative schedule).
+
+Q: When is Quiz 2?
+A: Quiz 2: Tuesday, September 22, 2026 (week 5, tentative schedule).
+
+Q: When are Curtis Roberts's office hours?
+A: Roberts, Curtis's office hours:
+  Monday: 8:00 AM - 10:00 AM
+  Tuesday: 2:00 PM - 4:00 PM (CTEC335.170)
+  Thursday: 2:00 PM - 4:00 PM (CTEC335.170)
+
+Q: wen are profesor tankehs ofice hours on thursdy
+A: Dr. Appolo Tankeh's office hours on Thursday:
+  Thursday: 10:45 AM - 1:00 PM (COSC 369)
+
+Q: When are Dr. Smith's office hours?
+A: I have no information about a professor named Smith.
+
+Q: Who won the game last night?
+A: I can't answer that from the syllabus and schedules. Try asking about office hours, classes, rooms, email, prerequisites, policies, grading or dates.
+
+../.venv/bin/python scripts/test_q5.py
+test_availability (__main__.Answers.test_availability) ... ok
+test_classes (__main__.Answers.test_classes) ... ok
+test_every_weekday_is_understood (__main__.Answers.test_every_weekday_is_understood) ... ok
+test_office_hours (__main__.Answers.test_office_hours) ... ok
+test_refuses_what_it_does_not_know (__main__.Answers.test_refuses_what_it_does_not_know) ... ok
+test_syllabus (__main__.Answers.test_syllabus) ... ok
+test_c_output_matches_lecturer_table (__main__.Schedules.test_c_output_matches_lecturer_table) ... ok
+test_everyone_gets_the_required_hours (__main__.Schedules.test_everyone_gets_the_required_hours) ... ok
+test_learned_rules_match_lecturer_table (__main__.Schedules.test_learned_rules_match_lecturer_table) ... ok
+test_no_office_hours_during_classes (__main__.Schedules.test_no_office_hours_during_classes) ... ok
+test_no_overlapping_office_hours (__main__.Schedules.test_no_overlapping_office_hours) ... ok
+test_syllabus_agrees_with_class_schedule_file (__main__.Schedules.test_syllabus_agrees_with_class_schedule_file) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.005s
+
+OK

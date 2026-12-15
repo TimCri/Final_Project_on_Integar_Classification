@@ -1,0 +1,11 @@
+.venv/
+tools/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+q5_schedule/build/
+q5_schedule/bin/
+report/src/.chrome/
+report/src/raw.pdf
+report/src/report.html

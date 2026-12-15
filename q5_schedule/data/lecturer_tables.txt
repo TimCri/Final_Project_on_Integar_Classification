@@ -1,0 +1,23 @@
+CLASS SCHEDULE
+Course Times Location
+COSC 631
+(Database
+management)
+Wednesday 5:00 PM to 7:30 PM CS 313
+COSC 369
+(Software
+Engineering I)
+Tuesday & Thursday 9:30 AM to 10:45 AM CS 108
+COSC 330
+(Systems
+Programming I)
+Monday & Wednesday 9:30 AM to 10:45 AM CS 311
+
+OFFICE HOURS
+NOTE: Instructors are not to be interrupted during class times.
+Monday: 10:45 AM – 1:00 PM (COSC 330)
+Tuesday: 10:45 AM – 1:00 PM (COSC 369)
+Wednesday: 10:45 AM – 1:00 PM (COSC 330)
+& 3:00 – 5:00 PM (COSC 631)
+Thursday: 10:45 AM – 1:00 PM (COSC 369)
+Friday:

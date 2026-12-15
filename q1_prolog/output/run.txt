@@ -1,0 +1,75 @@
+% Start unit: classify
+% [1/22] classify:n7 ................................................................................................................ passed (0.008 sec)
+% [2/22] classify:n12 ............................................................................................................... passed (0.000 sec)
+% [3/22] classify:n15 ............................................................................................................... passed (0.000 sec)
+% [4/22] classify:n16 ............................................................................................................... passed (0.000 sec)
+% [5/22] classify:n27 ............................................................................................................... passed (0.000 sec)
+% [6/22] classify:n30 ............................................................................................................... passed (0.000 sec)
+% [7/22] classify:n36 ............................................................................................................... passed (0.000 sec)
+% [8/22] classify:n42 ............................................................................................................... passed (0.000 sec)
+% [9/22] classify:n49 ............................................................................................................... passed (0.000 sec)
+% [10/22] classify:n60 .............................................................................................................. passed (0.000 sec)
+% [11/22] classify:n66 .............................................................................................................. passed (0.000 sec)
+% [12/22] classify:n70 .............................................................................................................. passed (0.000 sec)
+% [13/22] classify:n77 .............................................................................................................. passed (0.000 sec)
+% [14/22] classify:n105 ............................................................................................................. passed (0.000 sec)
+% [15/22] classify:n121 ............................................................................................................. passed (0.000 sec)
+% [16/22] classify:n210 ............................................................................................................. passed (0.000 sec)
+% [17/22] classify:outside_dataset .................................................................................................. passed (0.000 sec)
+% [18/22] classify:large ............................................................................................................ passed (0.000 sec)
+% [19/22] classify:unit ............................................................................................................. passed (0.000 sec)
+% [20/22] classify:zero ............................................................................................................. passed (0.000 sec)
+% [21/22] classify:negative ......................................................................................................... passed (0.000 sec)
+% [22/22] classify:reverse .......................................................................................................... passed (0.000 sec)
+% End unit classify: passed (0.006 sec CPU)
+% All 22 tests passed in 0.015 seconds (0.008 cpu)
+== Classification of every integer in the dataset ==
+2 = 1 x 2                         prime, prime_power, square_free
+7 = 1 x 7                         prime, prime_power, square_free
+8 = 1 x 2^3                       prime_power
+12 = 1 x 2^2 x 3                  none of the five classes
+13 = 1 x 13                       prime, prime_power, square_free
+15 = 1 x 3 x 5                    semiprime, square_free
+16 = 1 x 2^4                      prime_power
+27 = 1 x 3^3                      prime_power
+30 = 1 x 2 x 3 x 5                sphenic, square_free
+36 = 1 x 2^2 x 3^2                none of the five classes
+42 = 1 x 2 x 3 x 7                sphenic, square_free
+49 = 1 x 7^2                      prime_power, semiprime
+60 = 1 x 2^2 x 3 x 5              none of the five classes
+66 = 1 x 2 x 3 x 11               sphenic, square_free
+70 = 1 x 2 x 5 x 7                sphenic, square_free
+77 = 1 x 7 x 11                   semiprime, square_free
+90 = 1 x 2 x 3^2 x 5              none of the five classes
+105 = 1 x 3 x 5 x 7               sphenic, square_free
+121 = 1 x 11^2                    prime_power, semiprime
+210 = 1 x 2 x 3 x 5 x 7           square_free
+
+== Members of each class ==
+prime         [2,7,13]
+prime_power   [2,7,8,13,16,27,49,121]
+semiprime     [15,49,77,121]
+sphenic       [30,42,66,70,105]
+square_free   [2,7,13,15,30,42,66,70,77,105,210]
+
+== Integers in more than one class ==
+2     [prime,prime_power,square_free]
+7     [prime,prime_power,square_free]
+13    [prime,prime_power,square_free]
+15    [semiprime,square_free]
+30    [sphenic,square_free]
+42    [sphenic,square_free]
+49    [prime_power,semiprime]
+66    [sphenic,square_free]
+70    [sphenic,square_free]
+77    [semiprime,square_free]
+105   [sphenic,square_free]
+121   [prime_power,semiprime]
+
+== Integers outside the dataset, and the special cases ==
+0: a zero factor makes the whole product collapse to zero.
+1: the unit. It has no prime factors, so it has no class.
+97 = 1 x 97                       prime, prime_power, square_free
+1001 = 1 x 7 x 11 x 13            sphenic, square_free
+1024 = 1 x 2^10                   prime_power
+2310 = 1 x 2 x 3 x 5 x 7 x 11     square_free
